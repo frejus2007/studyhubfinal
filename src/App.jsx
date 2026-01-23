@@ -709,7 +709,7 @@ const AdminPage = () => {
                             <td className="p-4 text-slate-500 hidden sm:table-cell">{user.email}</td>
                             <td className="p-4">
                                 <span className={`px-2 py-1 text-xs font-bold rounded-full ${user.status === 'approved' ? 'bg-green-100 text-green-800' :
-                                        user.status === 'banned' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'
+                                    user.status === 'banned' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'
                                     }`}>{user.status}</span>
                             </td>
                             <td className="p-4 flex flex-col sm:flex-row gap-2">
@@ -813,65 +813,122 @@ export default function App() {
         localStorage.setItem('theme', theme);
     }, [theme]);
 
-    useEffect(() => {
-        const getSession = async () => {
-            const { data: { session } } = await supabase.auth.getSession();
-            setSession(session);
-            setLoading(false);
-        };
-        getSession();
+    // --- AUTH UTILS ---
+    const fetchProfileData = async (userId) => {
+        const { data, error } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', userId)
+            .single();
 
-        const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-            setSession(session);
+        if (error) {
+            console.error('Erreur de récupération du profil:', error);
+            return null;
+        }
+        return data;
+    };
+
+    // --- INITIALIZATION EFFECT ---
+    useEffect(() => {
+        let mounted = true;
+
+        const initializeAuth = async () => {
+            try {
+                // 1. Get Session
+                const { data: { session: initialSession } } = await supabase.auth.getSession();
+
+                if (mounted) {
+                    setSession(initialSession);
+
+                    if (initialSession) {
+                        // 2. If Session, Get Profile IMMEDIATELY before disabling loading
+                        const profileData = await fetchProfileData(initialSession.user.id);
+
+                        if (mounted) {
+                            if (profileData) {
+                                if (profileData.status !== 'approved') {
+                                    alert('Votre compte est en attente d\'approbation ou a été banni.');
+                                    await supabase.auth.signOut();
+                                    setSession(null);
+                                    setProfile(null);
+                                } else {
+                                    setProfile(profileData);
+                                }
+                            } else {
+                                // Profile fetch failed but we have a session? 
+                                // Keep session but maybe retry or let UI handle?
+                                // For now, treating as no profile -> Auth Page logic takes over if profile is null
+                            }
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error("Auth init error:", err);
+            } finally {
+                if (mounted) setLoading(false);
+            }
+        };
+
+        initializeAuth();
+
+        // --- AUTH STATE LISTENER ---
+        const { data: authListener } = supabase.auth.onAuthStateChange(async (event, newSession) => {
+            console.log("Auth State Change:", event);
+            if (!mounted) return;
+
+            setSession(newSession);
+
+            if (newSession) {
+                // If we have a session but no profile (e.g. just logged in), fetch it
+                // We use a functional update or ref check to avoid dependency loops if we considered 'profile'
+                // But simpler: just fetch if we are signed in.
+
+                // Note: We might want to show loading state here if it's a LOGIN event
+                if (event === 'SIGNED_IN') {
+                    setLoading(true);
+                    const profileData = await fetchProfileData(newSession.user.id);
+                    if (mounted) {
+                        if (profileData && profileData.status === 'approved') {
+                            setProfile(profileData);
+                        } else if (profileData && profileData.status !== 'approved') {
+                            alert('Votre compte est en attente d\'approbation ou a été banni.');
+                            await supabase.auth.signOut();
+                            setSession(null);
+                            setProfile(null);
+                        }
+                        setLoading(false);
+                    }
+                }
+            } else {
+                setProfile(null);
+                setLoading(false); // Ensure loading is off if signed out
+            }
         });
 
-        return () => authListener.subscription.unsubscribe();
+        return () => {
+            mounted = false;
+            authListener.subscription.unsubscribe();
+        };
     }, []);
 
-    const fetchProfile = useCallback(async () => {
-        if (session?.user) {
-            const { data, error } = await supabase
-                .from('profiles')
-                .select('*')
-                .eq('id', session.user.id)
-                .single();
+    // --- PRESENCE & ONLINE COUNT EFFECT ---
+    useEffect(() => {
+        if (!session?.user) return;
 
-            if (error) console.error('Erreur de récupération du profil:', error);
-
-            if (data && data.status !== 'approved') {
-                alert('Votre compte est en attente d\'approbation ou a été banni.');
-                await supabase.auth.signOut();
-                setProfile(null);
-            } else {
-                setProfile(data);
+        const room = supabase.channel(`user-${session.user.id}`);
+        room.on('presence', { event: 'sync' }, () => {
+            const userCount = Object.keys(room.presenceState()).length;
+            setOnlineCount(userCount);
+        }).subscribe(async (status) => {
+            if (status === 'SUBSCRIBED') {
+                await room.track({ online_at: new Date().toISOString() });
             }
-        } else {
-            setProfile(null);
+        });
+
+        return () => {
+            supabase.removeChannel(room);
         }
     }, [session]);
-
-    useEffect(() => {
-        if (session) {
-            fetchProfile();
-
-            const room = supabase.channel(`user-${session.user.id}`);
-            room.on('presence', { event: 'sync' }, () => {
-                const userCount = Object.keys(room.presenceState()).length;
-                setOnlineCount(userCount);
-            }).subscribe(async (status) => {
-                if (status === 'SUBSCRIBED') {
-                    await room.track({ online_at: new Date().toISOString() });
-                }
-            });
-
-            return () => {
-                supabase.removeChannel(room);
-            }
-        } else {
-            setLoading(false);
-            setProfile(null);
-        }
-    }, [session, fetchProfile]);
 
     const handleLogout = async () => {
         await supabase.auth.signOut();
