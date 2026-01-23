@@ -815,17 +815,33 @@ export default function App() {
 
     // --- AUTH UTILS ---
     const fetchProfileData = async (userId) => {
-        const { data, error } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', userId)
-            .single();
+        try {
+            // Safety timeout: forced return after 5 seconds
+            const timeout = new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 5000));
 
-        if (error) {
-            console.error('Erreur de récupération du profil:', error);
+            const fetch = supabase
+                .from('profiles')
+                .select('*')
+                .eq('id', userId)
+                .single();
+
+            const result = await Promise.race([fetch, timeout]);
+
+            if (result.timeout) {
+                console.warn('Profile fetch timed out - continuing');
+                return null;
+            }
+
+            const { data, error } = result;
+            if (error) {
+                console.error('Erreur profil:', error);
+                return null;
+            }
+            return data;
+        } catch (err) {
+            console.error('Exception profil:', err);
             return null;
         }
-        return data;
     };
 
     // --- INITIALIZATION EFFECT ---
@@ -841,7 +857,7 @@ export default function App() {
                     setSession(initialSession);
 
                     if (initialSession) {
-                        // 2. If Session, Get Profile IMMEDIATELY before disabling loading
+                        // 2. If Session, Get Profile
                         const profileData = await fetchProfileData(initialSession.user.id);
 
                         if (mounted) {
@@ -854,10 +870,6 @@ export default function App() {
                                 } else {
                                     setProfile(profileData);
                                 }
-                            } else {
-                                // Profile fetch failed but we have a session? 
-                                // Keep session but maybe retry or let UI handle?
-                                // For now, treating as no profile -> Auth Page logic takes over if profile is null
                             }
                         }
                     }
@@ -865,6 +877,7 @@ export default function App() {
             } catch (err) {
                 console.error("Auth init error:", err);
             } finally {
+                // Always unset loading
                 if (mounted) setLoading(false);
             }
         };
@@ -873,35 +886,32 @@ export default function App() {
 
         // --- AUTH STATE LISTENER ---
         const { data: authListener } = supabase.auth.onAuthStateChange(async (event, newSession) => {
-            console.log("Auth State Change:", event);
             if (!mounted) return;
 
-            setSession(newSession);
+            // Only handle events that require action, avoid loops
+            if (event === 'SIGNED_IN' && newSession) {
+                setSession(newSession);
+                setLoading(true);
 
-            if (newSession) {
-                // If we have a session but no profile (e.g. just logged in), fetch it
-                // We use a functional update or ref check to avoid dependency loops if we considered 'profile'
-                // But simpler: just fetch if we are signed in.
+                const profileData = await fetchProfileData(newSession.user.id);
 
-                // Note: We might want to show loading state here if it's a LOGIN event
-                if (event === 'SIGNED_IN') {
-                    setLoading(true);
-                    const profileData = await fetchProfileData(newSession.user.id);
-                    if (mounted) {
-                        if (profileData && profileData.status === 'approved') {
-                            setProfile(profileData);
-                        } else if (profileData && profileData.status !== 'approved') {
-                            alert('Votre compte est en attente d\'approbation ou a été banni.');
-                            await supabase.auth.signOut();
-                            setSession(null);
-                            setProfile(null);
-                        }
-                        setLoading(false);
+                if (mounted) {
+                    if (profileData && profileData.status === 'approved') {
+                        setProfile(profileData);
+                    } else if (profileData && profileData.status !== 'approved') {
+                        alert('Compte non approuvé.');
+                        await supabase.auth.signOut();
+                        setSession(null);
+                        setProfile(null);
                     }
+                    setLoading(false);
                 }
-            } else {
+            } else if (event === 'SIGNED_OUT') {
+                setSession(null);
                 setProfile(null);
-                setLoading(false); // Ensure loading is off if signed out
+                setLoading(false);
+            } else if (event === 'TOKEN_REFRESHED' && newSession) {
+                setSession(newSession);
             }
         });
 
