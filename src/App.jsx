@@ -5,8 +5,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 // --- Configuration de Supabase ---
 // **MODIFIEZ CES DEUX LIGNES AVEC VOS CLÉS SUPABASE**
-const supabaseUrl = 'https://hjxxdakghtvqtcbtithc.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqeHhkYWtnaHR2cXRjYnRpdGhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY3NjQ0NjIsImV4cCI6MjA3MjM0MDQ2Mn0.tIc2_SDtle93ZqRwB6KPg6JBjItEuhZgfA1dfu0A-08';
+const supabaseUrl = 'https://yqfapharnqaakvmlddsz.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxZmFwaGFybnFhYWt2bWxkZHN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkxNjk3MDgsImV4cCI6MjA4NDc0NTcwOH0.oz-fC4iLRA5WaOfS7ZGFEfgo0Qif8dQu60KKixrgUGQ';
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 // --- Style pour les animations personnalisées ---
