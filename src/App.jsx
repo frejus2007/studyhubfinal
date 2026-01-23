@@ -1,8 +1,10 @@
 // --- Dépendances ---
+// On utilise le lien CDN pour l'import ES Module, ce qui résout l'erreur de build.
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
 // --- Configuration de Supabase ---
+// **MODIFIEZ CES DEUX LIGNES AVEC VOS CLÉS SUPABASE**
 const supabaseUrl = 'https://yqfapharnqaakvmlddsz.supabase.co';
 const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxZmFwaGFybnFhYWt2bWxkZHN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkxNjk3MDgsImV4cCI6MjA4NDc0NTcwOH0.oz-fC4iLRA5WaOfS7ZGFEfgo0Qif8dQu60KKixrgUGQ';
 const supabase = createClient(supabaseUrl, supabaseKey);
@@ -30,10 +32,6 @@ const AnimationStyles = () => (
         .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
         .animate-scale-in { animation: scaleIn 0.4s ease-out forwards; }
         .animate-slide-in-left { animation: slideInLeft 0.5s ease-out forwards; }
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
-        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #475569; }
     `}</style>
 );
 
@@ -49,10 +47,13 @@ const LogoutIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg"
 const DownloadIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>;
 const SendIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>;
 const MenuIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>;
+const BackIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>;
 const AppLogo = () => <svg height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path></svg>;
 const SunIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>;
 const MoonIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>;
 const TrashIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>;
+const PlusIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>;
+const CalendarIcon = (props) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>;
 
 // --- UI Components ---
 const LoadingSpinner = () => <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-sky-500"></div>;
@@ -70,7 +71,7 @@ const MessageBox = ({ message, type, onDismiss }) => {
     );
 };
 
-// --- Composant Notifications (Toasts) ---
+// --- NOUVEAU COMPOSANT : Notifications (Toasts) ---
 const ToastContainer = ({ toasts, removeToast }) => {
     return (
         <div className="fixed top-4 right-4 z-50 flex flex-col gap-2">
@@ -268,7 +269,7 @@ const FilesPage = ({ currentUser }) => {
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState(false);
     const [error, setError] = useState('');
-    const [downloading, setDownloading] = useState(null);
+    const [downloading, setDownloading] = useState(null); // Pour suivre quel fichier est en cours de téléchargement
 
     const fetchFiles = useCallback(async () => {
         const { data, error } = await supabase.from('files').select('*').order('created_at', { ascending: false });
@@ -323,23 +324,32 @@ const FilesPage = ({ currentUser }) => {
         }
     };
 
+    // --- NOUVELLE FONCTION DE TÉLÉCHARGEMENT ---
     const handleDownload = async (file) => {
-        setDownloading(file.id);
+        setDownloading(file.id); // Indique qu'on commence le téléchargement de ce fichier
         try {
+            // On récupère le contenu du fichier depuis son URL
             const response = await fetch(file.path);
-            const blob = await response.blob();
+            const blob = await response.blob(); // On le transforme en "blob" (un objet fichier)
+            
+            // On crée un lien temporaire en mémoire
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = file.name;
+            link.download = file.name; // On lui donne le nom original du fichier
+            
+            // On simule un clic sur ce lien pour lancer le téléchargement
             document.body.appendChild(link);
             link.click();
+            
+            // On nettoie en supprimant le lien temporaire
             document.body.removeChild(link);
             URL.revokeObjectURL(link.href);
+
         } catch (err) {
             setError("Échec du téléchargement.");
             console.error("Download error:", err);
         } finally {
-            setDownloading(null);
+            setDownloading(null); // On a fini le téléchargement
         }
     };
 
@@ -407,10 +417,12 @@ const ChatPage = ({ currentUser }) => {
         fetchUsers();
     }, [currentUser.id]);
 
+    // Fait défiler la vue vers le message le plus récent
     const scrollToBottom = useCallback(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, []);
     
+    // Cet effet se déclenche chaque fois que l'utilisateur change de conversation
     useEffect(() => {
         const fetchInitialMessages = async () => {
             setLoadingMessages(true);
@@ -545,7 +557,6 @@ const ChatPage = ({ currentUser }) => {
         </div>
     );
 };
-
 const ProfilePage = ({ currentUser, fetchProfile }) => {
     const [displayName, setDisplayName] = useState(currentUser.display_name);
     const [email, setEmail] = useState(currentUser.email);
@@ -561,7 +572,7 @@ const ProfilePage = ({ currentUser, fetchProfile }) => {
             setMessage({ type: 'error', text: error.message });
         } else {
             setMessage({ type: 'success', text: 'Nom d\'utilisateur mis à jour !' });
-            fetchProfile(); 
+            fetchProfile(); // Met à jour le profil globalement
         }
         setLoading(prev => ({...prev, info: false}));
     };
@@ -600,6 +611,7 @@ const ProfilePage = ({ currentUser, fetchProfile }) => {
             {message && <MessageBox message={message.text} type={message.type} onDismiss={() => setMessage('')} />}
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Informations générales */}
                 <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg animate-fade-in-up">
                     <h3 className="text-xl font-bold mb-4">Informations</h3>
                     <form onSubmit={handleInfoUpdate} className="space-y-4">
@@ -612,6 +624,8 @@ const ProfilePage = ({ currentUser, fetchProfile }) => {
                         </button>
                     </form>
                 </div>
+
+                 {/* Changer l'email */}
                 <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg animate-fade-in-up" style={{ animationDelay: '100ms' }}>
                     <h3 className="text-xl font-bold mb-4">Email de connexion</h3>
                     <form onSubmit={handleEmailUpdate} className="space-y-4">
@@ -624,6 +638,8 @@ const ProfilePage = ({ currentUser, fetchProfile }) => {
                         </button>
                     </form>
                 </div>
+                
+                 {/* Changer le mot de passe */}
                 <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg animate-fade-in-up lg:col-span-2" style={{ animationDelay: '200ms' }}>
                     <h3 className="text-xl font-bold mb-4">Changer le mot de passe</h3>
                     <form onSubmit={handlePasswordUpdate} className="space-y-4">
@@ -640,59 +656,8 @@ const ProfilePage = ({ currentUser, fetchProfile }) => {
         </div>
     );
 };
-
-// --- COMPOSANT TABLEAU UTILISATEURS (Extrait pour la stabilité) ---
-const UsersTable = ({ userList, onStatusChange }) => (
-    <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg overflow-auto">
-        <table className="w-full text-left">
-            <thead className="border-b border-slate-200 dark:border-slate-700">
-                <tr>
-                    <th className="p-4">Nom</th>
-                    <th className="p-4 hidden sm:table-cell">Email</th>
-                    <th className="p-4">Statut Actuel</th>
-                    <th className="p-4">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {userList.map(user => (
-                    <tr key={user.id} className="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
-                        <td className="p-4 font-semibold">{user.display_name}</td>
-                        <td className="p-4 text-slate-500 hidden sm:table-cell">{user.email}</td>
-                        <td className="p-4">
-                            <span className={`px-3 py-1 text-xs font-bold rounded-full border ${
-                                user.status === 'approved' ? 'bg-green-100 text-green-700 border-green-200' : 
-                                user.status === 'banned' ? 'bg-red-100 text-red-700 border-red-200' : 'bg-yellow-100 text-yellow-700 border-yellow-200'
-                            }`}>
-                                {user.status === 'approved' ? 'Approuvé' : user.status === 'banned' ? 'Banni' : 'En attente'}
-                            </span>
-                        </td>
-                        <td className="p-4 flex flex-col sm:flex-row gap-3">
-                            {user.status !== 'approved' && (
-                                <button 
-                                    onClick={() => onStatusChange(user.id, 'approved')} 
-                                    className="flex items-center justify-center gap-1 bg-green-500 hover:bg-green-600 text-white py-1.5 px-3 rounded shadow-sm transition-transform transform active:scale-95 text-xs font-bold"
-                                >
-                                    ✅ Approuver
-                                </button>
-                            )}
-                            {user.status !== 'banned' && (
-                                <button 
-                                    onClick={() => onStatusChange(user.id, 'banned')} 
-                                    className="flex items-center justify-center gap-1 bg-red-500 hover:bg-red-600 text-white py-1.5 px-3 rounded shadow-sm transition-transform transform active:scale-95 text-xs font-bold"
-                                >
-                                    🚫 Bannir
-                                </button>
-                            )}
-                        </td>
-                    </tr>
-                ))}
-            </tbody>
-        </table>
-    </div>
-);
-
 const AdminPage = () => {
-    const [view, setView] = useState('users'); 
+    const [view, setView] = useState('users'); // 'users' or 'events'
     const [users, setUsers] = useState([]);
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -726,32 +691,58 @@ const AdminPage = () => {
     }, [fetchData]);
 
     const handleStatusChange = async (userId, newStatus) => {
-        // Optimistic update pour une réponse instantanée
-        setUsers(currentUsers => currentUsers.map(u => 
-            u.id === userId ? { ...u, status: newStatus } : u
-        ));
-        const { error } = await supabase.from('profiles').update({ status: newStatus }).eq('id', userId);
-        if (error) {
-            console.error("Erreur update:", error);
-            fetchData(); // Annule si erreur
-        }
+        await supabase.from('profiles').update({ status: newStatus }).eq('id', userId);
     };
 
     const handleEventSubmit = async (e) => {
         e.preventDefault();
         await supabase.from('events').insert({ title: newEvent.title, content: newEvent.content });
-        setNewEvent({ title: '', content: '' });
+        setNewEvent({ title: '', content: '' }); // reset form
     };
 
     const handleEventDelete = async (eventId) => {
-        if(window.confirm("Supprimer cet événement ?")) {
-            await supabase.from('events').delete().eq('id', eventId);
-        }
+        await supabase.from('events').delete().eq('id', eventId);
     };
 
+    // --- LOGIQUE AMÉLIORÉE ---
+    // On sépare les utilisateurs en attente des autres
     const pendingUsers = users.filter(u => u.status === 'pending');
     const managedUsers = users.filter(u => u.status !== 'pending');
     const approvedUsersCount = users.filter(u => u.status === 'approved').length;
+
+    // Un composant réutilisable pour afficher une table d'utilisateurs
+    const UsersTable = ({ userList }) => (
+        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg overflow-auto">
+            <table className="w-full text-left">
+                <thead className="border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                        <th className="p-4">Nom</th>
+                        <th className="p-4 hidden sm:table-cell">Email</th>
+                        <th className="p-4">Statut</th>
+                        <th className="p-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {userList.map(user => (
+                        <tr key={user.id} className="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                            <td className="p-4 font-semibold">{user.display_name}</td>
+                            <td className="p-4 text-slate-500 hidden sm:table-cell">{user.email}</td>
+                            <td className="p-4">
+                                <span className={`px-2 py-1 text-xs font-bold rounded-full ${
+                                    user.status === 'approved' ? 'bg-green-100 text-green-800' : 
+                                    user.status === 'banned' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'
+                                }`}>{user.status}</span>
+                            </td>
+                            <td className="p-4 flex flex-col sm:flex-row gap-2">
+                                <button onClick={() => handleStatusChange(user.id, 'approved')} className="text-xs bg-green-500 text-white py-1 px-2 rounded disabled:bg-green-200" disabled={user.status === 'approved'}>Approuver</button>
+                                <button onClick={() => handleStatusChange(user.id, 'banned')} className="text-xs bg-red-500 text-white py-1 px-2 rounded disabled:bg-red-200" disabled={user.status === 'banned'}>Bannir</button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
 
     return (
         <div>
@@ -771,52 +762,49 @@ const AdminPage = () => {
             {loading ? <LoadingSpinner /> : (
                 <>
                     {view === 'users' && (
+                        // --- NOUVELLE STRUCTURE D'AFFICHAGE ---
                         <div className="space-y-8 animate-fade-in">
                             <div>
-                                <h3 className="text-xl font-bold mb-4 text-slate-800 dark:text-slate-200">
-                                    🔴 Demandes en attente ({pendingUsers.length})
-                                </h3>
+                                <h3 className="text-xl font-bold mb-4 text-slate-800 dark:text-slate-200">Demandes d'inscription en attente ({pendingUsers.length})</h3>
                                 {pendingUsers.length > 0 ? (
-                                    <UsersTable userList={pendingUsers} onStatusChange={handleStatusChange} />
+                                    <UsersTable userList={pendingUsers} />
                                 ) : (
-                                    <div className="bg-white dark:bg-slate-800 rounded-lg p-6 text-center text-slate-500 border border-slate-200 dark:border-slate-700">
-                                        ✅ Aucune nouvelle demande d'inscription.
+                                    <div className="bg-white dark:bg-slate-800 rounded-lg p-4 text-center text-slate-500">
+                                        Aucune nouvelle demande d'inscription.
                                     </div>
                                 )}
                             </div>
                             
                             <div>
-                                <h3 className="text-xl font-bold mb-4 text-slate-800 dark:text-slate-200">
-                                    👥 Liste des utilisateurs ({managedUsers.length})
-                                </h3>
-                                <UsersTable userList={managedUsers} onStatusChange={handleStatusChange} />
+                                <h3 className="text-xl font-bold mb-4 text-slate-800 dark:text-slate-200">Liste des utilisateurs ({managedUsers.length})</h3>
+                                <UsersTable userList={managedUsers} />
                             </div>
                         </div>
                     )}
 
                     {view === 'events' && (
+                       // ... (La partie événement reste inchangée)
                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
                            <div>
                                <h3 className="text-xl font-bold mb-4">Ajouter un événement</h3>
                                <form onSubmit={handleEventSubmit} className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg space-y-4">
-                                   <input type="text" placeholder="Titre" value={newEvent.title} onChange={e => setNewEvent({...newEvent, title: e.target.value})} className="w-full px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600" required />
-                                   <textarea placeholder="Contenu de l'événement" value={newEvent.content} onChange={e => setNewEvent({...newEvent, content: e.target.value})} className="w-full px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600" rows="4" required />
-                                   <button type="submit" className="w-full bg-sky-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-sky-600 transition-colors shadow-md">Publier</button>
+                                   <input type="text" placeholder="Titre" value={newEvent.title} onChange={e => setNewEvent({...newEvent, title: e.target.value})} className="w-full px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg" required />
+                                   <textarea placeholder="Contenu de l'événement" value={newEvent.content} onChange={e => setNewEvent({...newEvent, content: e.target.value})} className="w-full px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg" rows="4" required />
+                                   <button type="submit" className="w-full bg-sky-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-sky-600">Publier</button>
                                </form>
                            </div>
                            <div>
                                <h3 className="text-xl font-bold mb-4">Événements existants</h3>
-                               <div className="space-y-4 max-h-96 overflow-y-auto pr-2 custom-scrollbar">
+                               <div className="space-y-4 max-h-96 overflow-y-auto pr-2">
                                    {events.length > 0 ? events.map(event => (
-                                       <div key={event.id} className="bg-white dark:bg-slate-800 p-4 rounded-lg shadow-lg flex justify-between items-start border-l-4 border-sky-500">
+                                       <div key={event.id} className="bg-white dark:bg-slate-800 p-4 rounded-lg shadow-lg flex justify-between items-start">
                                            <div>
-                                               <h4 className="font-bold text-lg">{event.title}</h4>
-                                               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{event.content}</p>
-                                               <p className="text-xs text-slate-400 mt-2">{new Date(event.created_at).toLocaleDateString()}</p>
+                                               <h4 className="font-bold">{event.title}</h4>
+                                               <p className="text-sm text-slate-500">{event.content}</p>
                                            </div>
-                                           <button onClick={() => handleEventDelete(event.id)} className="p-2 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-full flex-shrink-0 transition-colors"><TrashIcon className="w-5 h-5" /></button>
+                                           <button onClick={() => handleEventDelete(event.id)} className="p-2 text-red-500 hover:bg-red-100 rounded-full flex-shrink-0"><TrashIcon className="w-4 h-4" /></button>
                                        </div>
-                                   )) : <p className="text-slate-500 italic">Aucun événement à gérer.</p>}
+                                   )) : <p className="text-slate-500">Aucun événement à gérer.</p>}
                                </div>
                            </div>
                        </div>
@@ -837,6 +825,7 @@ export default function App() {
     const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
     const [onlineCount, setOnlineCount] = useState(0);
 
+    // --- NOUVEAU : État pour les notifications ---
     const [toasts, setToasts] = useState([]);
 
     // Fonction pour ajouter une notification
@@ -844,6 +833,7 @@ export default function App() {
         const id = Date.now();
         setToasts(prev => [...prev, { id, title, content, type, onClick: () => setPage(targetPage) }]);
         
+        // Supprimer automatiquement après 5 secondes
         setTimeout(() => {
             setToasts(prev => prev.filter(t => t.id !== id));
         }, 5000);
@@ -853,19 +843,22 @@ export default function App() {
         setToasts(prev => prev.filter(t => t.id !== id));
     };
 
-    // --- Écouteur global pour les notifications (SANS SON) ---
+    // --- NOUVEAU : Écouteur global pour les notifications ---
     useEffect(() => {
         if (!session?.user) return;
 
+        // On écoute les changements sur la base de données
         const channel = supabase.channel('global_notifications')
             // 1. Notification quand un FICHIER est ajouté
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'files' }, (payload) => {
+                // On ne notifie pas celui qui a uploadé le fichier
                 if (payload.new.uploader_id !== session.user.id) {
                     addToast('Nouveau Fichier 📁', `${payload.new.name} a été ajouté.`, 'file', 'files');
                 }
             })
             // 2. Notification quand un MESSAGE est reçu
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (payload) => {
+                // On ne notifie pas l'expéditeur
                 if (payload.new.user_id !== session.user.id) {
                     addToast('Nouveau Message 💬', `De ${payload.new.user_name || 'Inconnu'}`, 'message', 'chat');
                 }
@@ -1020,6 +1013,7 @@ export default function App() {
         <>
         <AnimationStyles />
         
+        {/* --- NOUVEAU : On affiche les notifications ici --- */}
         <ToastContainer toasts={toasts} removeToast={removeToast} />
         
         <div className={`flex h-screen bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors`}>
